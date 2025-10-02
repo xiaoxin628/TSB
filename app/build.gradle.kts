@@ -40,4 +40,7 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
+    implementation("androidx.navigation:navigation-fragment-ktx:2.3.5")
+// Or the latest stable version
+    implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.7.0")
 }

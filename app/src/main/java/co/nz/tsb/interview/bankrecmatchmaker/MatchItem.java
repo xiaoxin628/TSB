@@ -2,17 +2,21 @@ package co.nz.tsb.interview.bankrecmatchmaker;
 
 public class MatchItem {
 
+    private final int id;
     private final String paidTo;
     private final String transactionDate;
     private final float total;
     private final String docType;
+    private boolean isChecked;
 
 
-    public MatchItem(String paidTo, String transactionDate, float total, String docType) {
+    public MatchItem(int id, String paidTo, String transactionDate, float total, String docType, boolean isChecked) {
+        this.id = id;
         this.paidTo = paidTo;
         this.transactionDate = transactionDate;
         this.total = total;
         this.docType = docType;
+        this.isChecked = isChecked;
     }
 
     public String getPaidTo() {
@@ -31,4 +35,15 @@ public class MatchItem {
         return docType;
     }
 
+    public boolean isChecked() {
+        return isChecked;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setChecked(boolean checked) {
+        isChecked = checked;
+    }
 }

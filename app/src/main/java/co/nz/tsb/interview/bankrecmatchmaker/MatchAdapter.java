@@ -7,6 +7,7 @@ import android.view.ViewGroup;
 import android.widget.CompoundButton;
 import android.widget.TextView;
 
+import androidx.annotation.Nullable;
 import androidx.appcompat.widget.AppCompatCheckBox;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -31,37 +32,32 @@ public class MatchAdapter extends RecyclerView.Adapter<MatchAdapter.ViewHolder> 
             mCheckbox = itemView.findViewById(R.id.checkbox);
         }
 
-        public void bind(MatchItem matchItem, OnCheckedItemChangedListener mListener, float remainingTotal) {
+        public void bind(MatchItem matchItem, OnCheckedItemChangedListener mListener) {
             mainText.setText(matchItem.getPaidTo());
             total.setText(Float.toString(matchItem.getTotal()));
             subtextLeft.setText(matchItem.getTransactionDate());
             subtextRight.setText(matchItem.getDocType());
-            mCheckbox.setOnCheckedChangeListener(
-                    new CompoundButton.OnCheckedChangeListener() {
-                        @Override
-                        public void onCheckedChanged(CompoundButton compoundButton, boolean checked) {
-                            Log.d("will", "oncheckedChanged");
-                            mListener.onCheckedChanged(matchItem, checked);
-                        }
-                    }
-            );
-
-            if (matchItem.getTotal() == remainingTotal) {
-                mCheckbox.setChecked(true);
-            }
         }
 
     }
 
     private List<MatchItem> matchItems;
     private final OnCheckedItemChangedListener mListener;
-    private float mRemainingTotal =0f;
-
-    public MatchAdapter(List<MatchItem> matchItems, OnCheckedItemChangedListener listener, float remainingTotal) {
+    public MatchAdapter(List<MatchItem> matchItems, OnCheckedItemChangedListener listener) {
         this.matchItems = matchItems;
         this.mListener = listener;
-        this.mRemainingTotal = remainingTotal;
     }
+
+    public MatchAdapter(OnCheckedItemChangedListener listener) {
+        this.mListener = listener;
+    }
+
+
+    public void setUpMatchedItems(@Nullable List<MatchItem> matchItems) {
+        this.matchItems = matchItems;
+        notifyDataSetChanged();
+    }
+
 
     @Override
     public ViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
@@ -73,7 +69,27 @@ public class MatchAdapter extends RecyclerView.Adapter<MatchAdapter.ViewHolder> 
     @Override
     public void onBindViewHolder(ViewHolder holder, int position) {
         MatchItem matchItem = matchItems.get(position);
-        holder.bind(matchItem, mListener, mRemainingTotal);
+        holder.bind(matchItem, mListener);
+
+        holder.mCheckbox.setOnCheckedChangeListener(null);
+        if (matchItem.isChecked()) {
+            holder.mCheckbox.setChecked(true);
+        } else {
+            holder.mCheckbox.setChecked(false);
+        }
+
+        holder.mCheckbox.setOnCheckedChangeListener(
+                new CompoundButton.OnCheckedChangeListener() {
+                    @Override
+                    public void onCheckedChanged(CompoundButton compoundButton, boolean checked) {
+                        matchItem.setChecked(checked);
+                        mListener.onCheckedChanged(matchItem, checked);
+                    }
+                }
+        );
+
+
+        Log.d("will", "onBindViewHolder"+ matchItem.isChecked());
     }
 
     @Override
