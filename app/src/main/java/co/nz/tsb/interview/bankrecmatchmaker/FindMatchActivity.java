@@ -72,9 +72,6 @@ public class FindMatchActivity extends AppCompatActivity implements OnCheckedIte
 
     @Override
     protected void onDestroy() {
-        if (myRecyclerView != null) {
-            myRecyclerView.setAdapter(null);
-        }
         super.onDestroy();
     }
 }
