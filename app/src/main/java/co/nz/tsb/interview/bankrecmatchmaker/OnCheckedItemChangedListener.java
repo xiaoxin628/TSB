@@ -2,5 +2,6 @@ package co.nz.tsb.interview.bankrecmatchmaker;
 
 public interface OnCheckedItemChangedListener
 {
-    void onCheckedChanged(MatchItem matchItem, boolean isChecked);
+    // Call when matchItem Check box changed
+    void onMatchItemCheckedChanged(MatchItem matchItem, boolean isChecked);
 }

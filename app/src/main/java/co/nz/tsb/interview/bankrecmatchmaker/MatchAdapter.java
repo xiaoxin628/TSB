@@ -8,7 +8,6 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.widget.AppCompatCheckBox;
-import androidx.recyclerview.widget.DiffUtil;
 import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.List;
@@ -44,20 +43,17 @@ public class MatchAdapter extends RecyclerView.Adapter<MatchAdapter.ViewHolder> 
     private List<MatchItem> matchItems;
     private final OnCheckedItemChangedListener mListener;
 
-    public MatchAdapter(List<MatchItem> matchItems, OnCheckedItemChangedListener listener) {
-        this.matchItems = matchItems;
-        this.mListener = listener;
-    }
-
     public MatchAdapter(OnCheckedItemChangedListener listener) {
         this.mListener = listener;
     }
 
     public void updateMatchedItems(List<MatchItem> matchItems) {
         this.matchItems = matchItems;
+//TODO: Can use untildiff, listadapter and immutable list to update the items changed for performance
         notifyDataSetChanged();
     }
 
+    @NonNull
     @Override
     public ViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
         LayoutInflater layoutInflater = LayoutInflater.from(parent.getContext());
@@ -78,7 +74,7 @@ public class MatchAdapter extends RecyclerView.Adapter<MatchAdapter.ViewHolder> 
                     @Override
                     public void onCheckedChanged(CompoundButton compoundButton, boolean checked) {
                         matchItem.setChecked(checked);
-                        mListener.onCheckedChanged(matchItem, checked);
+                        mListener.onMatchItemCheckedChanged(matchItem, checked);
                     }
                 }
         );

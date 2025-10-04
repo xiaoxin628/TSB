@@ -40,15 +40,15 @@ public class FindMatchActivity extends AppCompatActivity implements OnCheckedIte
 
 //        observers
         viewModel.getBalance().observe(this, balance -> {
-            matchText.setText(getString(R.string.select_matches, balance.intValue()));
+            matchText.setText(getString(R.string.select_matches, balance));
         });
 
         viewModel.getDataSource().observe(this, matchItems -> mAdapter.updateMatchedItems(matchItems));
 
-//        match single record
-        viewModel.matchRecord();
-//        match multi records
-//        viewModel.matchRecords();
+//TODO:       Task 2: match single record
+//        viewModel.matchRecord();
+//        Task 3: match multi records
+        viewModel.matchRecords();
 
     }
 
@@ -63,8 +63,8 @@ public class FindMatchActivity extends AppCompatActivity implements OnCheckedIte
     }
 
     @Override
-    public void onCheckedChanged(MatchItem matchItem, boolean isChecked) {
-        Log.d(TAG, "onCheckedChanged : " + matchItem.getTotal());
+    public void onMatchItemCheckedChanged(MatchItem matchItem, boolean isChecked) {
+        Log.d(TAG, "onMatchItemCheckedChanged : " + matchItem.getTotal());
         viewModel.updateBalance(matchItem.getTotal(), isChecked);
     }
 }

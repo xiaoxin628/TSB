@@ -3,6 +3,9 @@ package co.nz.tsb.interview.bankrecmatchmaker;
 import java.util.ArrayList;
 import java.util.List;
 
+
+//Task 3: When a subset of the accounting records sum to be an exact match of the remaining total, then automatically select them.
+// This method can be expensive
 public class subsetSumHelper {
     public static List<List<MatchItem>> findSubsets(List<MatchItem>  records, Float targetSum) {
         List<List<MatchItem>> result = new ArrayList<>();

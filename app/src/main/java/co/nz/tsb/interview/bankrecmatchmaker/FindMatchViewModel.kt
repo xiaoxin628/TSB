@@ -10,12 +10,12 @@ class FindMatchViewModel: ViewModel() {
     private val TAG = "FindMatchViewModel"
     private val _dataSource = MutableLiveData<List<MatchItem>>()
     val dataSource: LiveData<List<MatchItem>> get() = _dataSource
-    //Task 1: subtracted from the remaining total
+    //TODO: Task 1: subtracted from the remaining total
 //    private val _balance: MutableLiveData<Float> =  MutableLiveData(8000f)
     //Task 2: Single match
-    private val _balance: MutableLiveData<Float> =  MutableLiveData(411.35f)
+//    private val _balance: MutableLiveData<Float> =  MutableLiveData(411.35f)
     //Task 3:  Multi match
-//    private val _balance: MutableLiveData<Float> =  MutableLiveData(601.75f)
+    private val _balance: MutableLiveData<Float> =  MutableLiveData(601.75f)
     val balance: LiveData<Float> get() = _balance
 
     init {
@@ -49,11 +49,13 @@ class FindMatchViewModel: ViewModel() {
             _balance.value = _balance.value?.plus(number)
         }
     }
-    //Can match records by date, paidto, docType
-    // Can be done through API - cross platforms.
-    // database -> query
-    // Cloud -> more resources.
-    // Pre Calculate -> scheduled tasks -> faster, load->
+    /*
+     TODO: Can match records by date, paidto, docType
+         1. Can be done through API - cross platforms.
+         2. database -> query
+         3. Cloud -> more resources.
+         4. Pre Calculate -> scheduled tasks -> faster
+     */
 
     //a single record that matches remaining total
     fun matchRecord() : Boolean{
