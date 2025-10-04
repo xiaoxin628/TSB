@@ -1,14 +1,14 @@
 package co.nz.tsb.interview.bankrecmatchmaker;
 
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.CompoundButton;
 import android.widget.TextView;
 
-import androidx.annotation.Nullable;
+import androidx.annotation.NonNull;
 import androidx.appcompat.widget.AppCompatCheckBox;
+import androidx.recyclerview.widget.DiffUtil;
 import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.List;
@@ -43,6 +43,7 @@ public class MatchAdapter extends RecyclerView.Adapter<MatchAdapter.ViewHolder> 
 
     private List<MatchItem> matchItems;
     private final OnCheckedItemChangedListener mListener;
+
     public MatchAdapter(List<MatchItem> matchItems, OnCheckedItemChangedListener listener) {
         this.matchItems = matchItems;
         this.mListener = listener;
@@ -52,12 +53,10 @@ public class MatchAdapter extends RecyclerView.Adapter<MatchAdapter.ViewHolder> 
         this.mListener = listener;
     }
 
-
-    public void setUpMatchedItems(@Nullable List<MatchItem> matchItems) {
+    public void updateMatchedItems(List<MatchItem> matchItems) {
         this.matchItems = matchItems;
         notifyDataSetChanged();
     }
-
 
     @Override
     public ViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
@@ -72,11 +71,7 @@ public class MatchAdapter extends RecyclerView.Adapter<MatchAdapter.ViewHolder> 
         holder.bind(matchItem, mListener);
 
         holder.mCheckbox.setOnCheckedChangeListener(null);
-        if (matchItem.isChecked()) {
-            holder.mCheckbox.setChecked(true);
-        } else {
-            holder.mCheckbox.setChecked(false);
-        }
+        holder.mCheckbox.setChecked(matchItem.isChecked());
 
         holder.mCheckbox.setOnCheckedChangeListener(
                 new CompoundButton.OnCheckedChangeListener() {
@@ -87,9 +82,6 @@ public class MatchAdapter extends RecyclerView.Adapter<MatchAdapter.ViewHolder> 
                     }
                 }
         );
-
-
-        Log.d("will", "onBindViewHolder"+ matchItem.isChecked());
     }
 
     @Override

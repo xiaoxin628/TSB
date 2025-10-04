@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class subsetSumHelper {
-    public static List<List<MatchItem>> findSubsets(List<MatchItem>  records, float targetSum) {
+    public static List<List<MatchItem>> findSubsets(List<MatchItem>  records, Float targetSum) {
         List<List<MatchItem>> result = new ArrayList<>();
         List<MatchItem> currentSubset = new ArrayList<>();
         findSubsetsRecursive(records, targetSum, 0, currentSubset, result);
