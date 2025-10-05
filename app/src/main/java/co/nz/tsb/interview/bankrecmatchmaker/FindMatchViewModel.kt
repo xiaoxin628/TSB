@@ -16,7 +16,7 @@ class FindMatchViewModel: ViewModel() {
 //    private val _balance: MutableLiveData<Float> =  MutableLiveData(411.35f)
     //Task 3:  Multi match
     private val _balance: MutableLiveData<Float> =  MutableLiveData(601.75f)
-    val balance: LiveData<Float> get() = _balance
+    val balance: LiveData<Float> = _balance
 
     init {
         this.buildMockData()
@@ -42,12 +42,15 @@ class FindMatchViewModel: ViewModel() {
         _balance.value = balance;
     }
 
-    fun updateBalance(number: Float, isChecked: Boolean) {
+    fun updateBalance(matchItem: MatchItem, isChecked: Boolean) {
+
         if (isChecked) {
-            _balance.value = _balance.value?.minus(number)
+            _balance.value = _balance.value?.minus(matchItem.total)
         } else {
-            _balance.value = _balance.value?.plus(number)
+            _balance.value = _balance.value?.plus(matchItem.total)
         }
+//        Sync matchItem back to dataSource
+        _dataSource.value!!.find {it.id == matchItem.id}!!.isChecked = isChecked
     }
     /*
      TODO: Can match records by date, paidto, docType
@@ -65,8 +68,7 @@ class FindMatchViewModel: ViewModel() {
 //                only one single record matches the remaining of Total
                 val matchedRecord: MatchItem? = _dataSource.value?.find {it.total == _balance.value}
                 if (matchedRecord != null) {
-                    matchedRecord.isChecked = true;
-                    updateBalance(matchedRecord.total, true)
+                    updateBalance(matchedRecord, true)
                     return  true;
                 }
             }
@@ -80,12 +82,7 @@ class FindMatchViewModel: ViewModel() {
         val subsets = findSubsets(_dataSource.value, _balance.value!!)
 //        Only match the first subset if there is any
         if (subsets.isNotEmpty()) {
-            val records = subsets.first()
-            for (index in records.indices) {
-                val matchedRecord: MatchItem = _dataSource.value!!.find {it.id == records[index].id} as MatchItem
-                matchedRecord.isChecked = true;
-                updateBalance(matchedRecord.total, true)
-            }
+            subsets.first().forEach { updateBalance(it, true) }
         }
     }
 }

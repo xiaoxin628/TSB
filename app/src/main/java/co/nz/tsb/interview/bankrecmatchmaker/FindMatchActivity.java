@@ -65,6 +65,6 @@ public class FindMatchActivity extends AppCompatActivity implements OnCheckedIte
     @Override
     public void onMatchItemCheckedChanged(MatchItem matchItem, boolean isChecked) {
         Log.d(TAG, "onMatchItemCheckedChanged : " + matchItem.getTotal());
-        viewModel.updateBalance(matchItem.getTotal(), isChecked);
+        viewModel.updateBalance(matchItem, isChecked);
     }
 }
