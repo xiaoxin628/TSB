@@ -56,8 +56,14 @@ class FindMatchViewModel: ViewModel() {
      TODO: Can match records by date, paidto, docType
          1. Can be done through API - cross platforms.
          2. database -> query
-         3. Cloud -> more resources.
+         3. Cloud -> more resources. e.g. AWS
          4. Pre Calculate -> scheduled tasks -> faster
+
+         Local:
+         async thread
+         Services
+         WorkManager scheduled work
+         better algorithm
      */
 
     //a single record that matches remaining total
